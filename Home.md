@@ -51,22 +51,27 @@ rotate(direction int) (1 for CW, -1 for CCW, 2 for 180)
 
 #### Special subclasses of Road
 ##### StraightRoad 
-(cost=[1S,1F], connections = [1 0 1 0])
+cost=[1S,1F], connections = [1 0 1 0]
 ##### CurveRoad 
-(cost=[1S,1F], connections = [1 1 0 0])
+cost=[1S,1F], connections = [1 1 0 0]
 ##### ThreeRoad 
-(cost=[1S,2F], connections = [1 1 1 0])
+cost=[1S,2F], connections = [1 1 1 0]
 ##### CrossRoad 
-(cost=[1S,2F], connections = [1 1 1 1])
+cost=[1S,2F], connections = [1 1 1 1]
 
-#### City - a subclass of Road
+### City - a subclass of Road
 Properties:
 level int
 owner int (player number, zero for neutral)
 
-##### Special subclasses of City
-EndCity (cost=varies, connections = [1 0 0 0])
-StraightCity (cost=varies, connections = [1 0 1 0])
-CurveCity(cost=varies, connections = [1 1 0 0])
-ThreeCity (cost=varies, connections = [1 1 1 0])
-CrossCity (cost=varies, connections = [1 1 1 1])
+#### Special subclasses of City
+##### EndCity 
+cost=varies, connections = [1 0 0 0]
+##### StraightCity 
+cost=varies, connections = [1 0 1 0]
+##### CurveCity
+cost=varies, connections = [1 1 0 0]
+##### ThreeCity 
+cost=varies, connections = [1 1 1 0]
+##### CrossCity
+cost=varies, connections = [1 1 1 1]
