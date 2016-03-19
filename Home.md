@@ -8,7 +8,7 @@ Possible AI in the future.
 ## Board
 Board - This represents the playing board. It contains Spaces, and keeps track of connections between those spaces created by roads. It also tracks cities and a player’s influence area, which is the entire area that connects to their cities. In Battalia, the Board is 7x7 for a 3 or four player game (with some spaces being impassable in 3 player), and 5x5 for a two player game.
 
-### Board
+### Board Object Description
 Properties:
 NxM Space array
 emptySpace (nxm bool array)
@@ -23,7 +23,7 @@ showLegalBuildSpace(Player, Road)
 updatePlayerInfluence(Player)
 misc setters and getters
 
-## Space
+## Space Object Description
 Space - Each space on the board is represented by an object. Spaces can contain a Card (specifically Road or City) and Heroes. The property isImpassable is true when a space is unable to be built in because it has no connections. 
 
 ### Space
@@ -33,3 +33,36 @@ Properties:
 	isImpassable boolean
 Methods:
 	Setters and getters for card, heroes, and isImpassable
+
+## Card
+Card is an abstract class containing color, cost, and type. It is the superclass for Road and Unit 
+### Card Object Description
+Properties:
+color enum
+cost  nx1 int/enum
+type int/enum
+isHighlighted bool
+
+### Road subclass
+Properties:
+connections 1x4 bool (Up, Right, Down, Left)
+Methods
+rotate(direction int) (1 for CW, -1 for CCW, 2 for 180)
+
+#### Special subclasses of Road
+StraightRoad (cost=[1S,1F], connections = [1 0 1 0])
+CurveRoad (cost=[1S,1F], connections = [1 1 0 0])
+ThreeRoad (cost=[1S,2F], connections = [1 1 1 0])
+CrossRoad (cost=[1S,2F], connections = [1 1 1 1])
+
+#### City - a subclass of Road
+Properties:
+level int
+owner int (player number, zero for neutral)
+
+##### Special subclasses of City
+EndCity (cost=varies, connections = [1 0 0 0])
+StraightCity (cost=varies, connections = [1 0 1 0])
+CurveCity(cost=varies, connections = [1 1 0 0])
+ThreeCity (cost=varies, connections = [1 1 1 0])
+CrossCity (cost=varies, connections = [1 1 1 1])
