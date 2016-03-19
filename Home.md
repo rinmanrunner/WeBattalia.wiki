@@ -59,19 +59,21 @@ cost=[1S,2F], connections = [1 1 1 0]
 ##### CrossRoad 
 cost=[1S,2F], connections = [1 1 1 1]
 
-### City - a subclass of Road
+#### City - a subclass of Road
 Properties:
 level int
 owner int (player number, zero for neutral)
 
-#### Special subclasses of City
-##### EndCity 
+##### Special subclasses of City
+###### EndCity 
 cost=varies, connections = [1 0 0 0]
-##### StraightCity 
+###### StraightCity 
 cost=varies, connections = [1 0 1 0]
-##### CurveCity
+###### CurveCity
 cost=varies, connections = [1 1 0 0]
-##### ThreeCity 
+###### ThreeCity 
 cost=varies, connections = [1 1 1 0]
-##### CrossCity
+###### CrossCity
 cost=varies, connections = [1 1 1 1]
+
+### Unit - a subclass of Card
