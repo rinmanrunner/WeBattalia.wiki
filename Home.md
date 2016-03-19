@@ -50,10 +50,14 @@ Methods
 rotate(direction int) (1 for CW, -1 for CCW, 2 for 180)
 
 #### Special subclasses of Road
-StraightRoad (cost=[1S,1F], connections = [1 0 1 0])
-CurveRoad (cost=[1S,1F], connections = [1 1 0 0])
-ThreeRoad (cost=[1S,2F], connections = [1 1 1 0])
-CrossRoad (cost=[1S,2F], connections = [1 1 1 1])
+##### StraightRoad 
+(cost=[1S,1F], connections = [1 0 1 0])
+##### CurveRoad 
+(cost=[1S,1F], connections = [1 1 0 0])
+##### ThreeRoad 
+(cost=[1S,2F], connections = [1 1 1 0])
+##### CrossRoad 
+(cost=[1S,2F], connections = [1 1 1 1])
 
 #### City - a subclass of Road
 Properties:
