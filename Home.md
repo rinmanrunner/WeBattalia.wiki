@@ -77,3 +77,19 @@ cost=varies, connections = [1 1 1 0]
 cost=varies, connections = [1 1 1 1]
 
 ### Unit - a subclass of Card
+Properties:
+strength int
+
+#### Special subclasses of Unit
+##### Supply 
+ cost=NaN strength=0
+##### Frimen 
+ cost=2 Supply strength=1
+##### Chief 
+ cost=3 Supply strength=2
+##### Priest
+ cost=4 Supply strength=3
+##### Lord
+ cost=5 Supply strength=4
+
+
