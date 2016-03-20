@@ -171,7 +171,7 @@ Heroes are summoned with a weapon and two supply. They roam the board and allow 
 * location (1x2 int representing the location on the board)
 
 ## Deck
-A deck contains 1 or more cards. It can be shuffled, deal its top X cards, find a card location, remove a card and add a card. It also has a property to be faceup. Most decks in this game with be faceup, the exception being the Nation deck for each player
+A deck contains 1 or more cards. It can be shuffled, deal its top X cards, find a card by color, or add a card(s). It also has a property to be faceup. Most decks in this game with be faceup, the exception being the Nation deck for each player
 ### Properties
 * cards - nx1 array of Card
 * faceUp - bool to indicate whether deck is faceup (true) or facedown
@@ -179,4 +179,8 @@ A deck contains 1 or more cards. It can be shuffled, deal its top X cards, find 
 ### Methods
 * shuffle() - randomly sort the deck
 * nx1 Card = deal(int n) - returns the top n cards of the top as an array of Card. Removes these Cards from the array of cards held by the Deck
-* removeCardColor(color c) - search the deck for the card
+* Card card = dealCardByColor(string color) - search the deck for the card of the specified color and remove it. This is used when a player gets to specify a card of a certain color for an artefact, uses a scroll, or uses a title. The deck is automatically shuffled after the card is removed. 
+* addCard(nx1 Card card, string action) - add a card to the Deck. Use string "action" to specify 'top','bottom', or 'shuffle' to add cards to the top of the deck (as you would a shelter), bottom (when you upgrade with title), or shuffle the cards after adding (as with a scroll)
+
+## Hand
+Your hand contains multiple Card objects, usually 6. The Hand object determines whether you have a cohort (3 or more cards of the same color). It also has methods to play cards into an ActionLine object, Mulligan (discard your hand of six and draw 5), and takes care of drawing your hand from your Nation Deck,  discarding to your shelter, and reshuffling your shelter into your Nation deck when necessary.
