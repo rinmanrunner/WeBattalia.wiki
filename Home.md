@@ -31,6 +31,7 @@ Space - Each space on the board is represented by an object. Spaces can contain 
 * card Road (City is a type of Road)
 * heroes (1xn Hero)
 * isImpassable boolean
+
 ###### Methods:
 * Setters and getters for card, heroes, and isImpassable
 
@@ -46,6 +47,7 @@ Card is an abstract class containing color, cost, and type. It is the superclass
 ### Road subclass
 ###### Properties:
 * connections 1x4 bool (Up, Right, Down, Left)
+
 ###### Methods
 * rotate(direction int) (1 for CW, -1 for CCW, 2 for 180)
 
