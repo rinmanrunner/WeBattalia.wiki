@@ -10,106 +10,132 @@ Board - This represents the playing board. It contains Spaces, and keeps track o
 
 ### Board Object Description
 Properties:
-NxM Space array
-emptySpace (nxm bool array)
-cityOwner (nxm bool array)
-cityLevel (nxm bool array)
-upDownConnection ((n+1)xm array)
-leftRightConnection (nx(m+1) array)
-playerInfluence(nxmxp array)
+* NxM Space array
+* emptySpace (nxm bool array)
+* cityOwner (nxm bool array)
+* cityLevel (nxm bool array)
+* upDownConnection ((n+1)xm array)
+* leftRightConnection (nx(m+1) array)
+* playerInfluence(nxmxp array)
 Methods:
-highlightSpace(n,m)
-showLegalBuildSpace(Player, Road)
-updatePlayerInfluence(Player)
-misc setters and getters
+* highlightSpace(n,m)
+* showLegalBuildSpace(Player, Road)
+* updatePlayerInfluence(Player)
+* misc setters and getters
 
 ## Space Object Description
 Space - Each space on the board is represented by an object. Spaces can contain a Card (specifically Road or City) and Heroes. The property isImpassable is true when a space is unable to be built in because it has no connections. 
 
 ### Space
 Properties:
-	card Road (City is a type of Road)
-	heroes (1xn Hero)
-	isImpassable boolean
+* card Road (City is a type of Road)
+* heroes (1xn Hero)
+* isImpassable boolean
 Methods:
-	Setters and getters for card, heroes, and isImpassable
+* Setters and getters for card, heroes, and isImpassable
 
 ## Card
 Card is an abstract class containing color, cost, and type. It is the superclass for Road and Unit 
 ### Card Object Description
 Properties:
-color enum
-cost  nx1 int/enum
-type int/enum
-isHighlighted bool
+* color enum
+* cost  nx1 int/enum
+* type int/enum
+* isHighlighted bool
 
 ### Road subclass
 Properties:
-connections 1x4 bool (Up, Right, Down, Left)
+* connections 1x4 bool (Up, Right, Down, Left)
 Methods
-rotate(direction int) (1 for CW, -1 for CCW, 2 for 180)
+* rotate(direction int) (1 for CW, -1 for CCW, 2 for 180)
 
 #### Special subclasses of Road
 ##### StraightRoad 
-cost=[1S,1F], connections = [1 0 1 0]
+* cost=[1S,1F]
+* connections = [1 0 1 0]
 ##### CurveRoad 
-cost=[1S,1F], connections = [1 1 0 0]
+* cost=[1S,1F]
+* connections = [1 1 0 0]
 ##### ThreeRoad 
-cost=[1S,2F], connections = [1 1 1 0]
+* cost=[1S,2F]
+* connections = [1 1 1 0]
 ##### CrossRoad 
-cost=[1S,2F], connections = [1 1 1 1]
+* cost=[1S,2F]
+* connections = [1 1 1 1]
 
 #### City - a subclass of Road
 Properties:
-level int
-owner int (player number, zero for neutral)
+* cost=3 Frimen, 3 Chiefs, 3 Priests, or 3 Lords 
+* level int
+* owner int (player number, zero for neutral)
 
 ##### Special subclasses of City
 ###### EndCity 
-cost=varies, connections = [1 0 0 0]
+* connections = [1 0 0 0]
 ###### StraightCity 
-cost=varies, connections = [1 0 1 0]
+* connections = [1 0 1 0]
 ###### CurveCity
-cost=varies, connections = [1 1 0 0]
+* connections = [1 1 0 0]
 ###### ThreeCity 
-cost=varies, connections = [1 1 1 0]
+* connections = [1 1 1 0]
 ###### CrossCity
-cost=varies, connections = [1 1 1 1]
+* connections = [1 1 1 1]
 
 ### Unit - a subclass of Card
 Properties:
-strength int
+* strength int
 
 #### Special subclasses of Unit
 ##### Supply
- cost=NaN (comes with Frimen, Chief, Priest, or Lord), strength=0
+* cost=NaN (comes with Frimen, Chief, Priest, or Lord)
+* strength=0
+* Used to retreat
 ##### Frimen 
- cost=2 Supply, strength=1
+* cost=2 Supply
+* strength=1
 ##### Chief 
- cost=3 Supply, strength=2
+* cost=3 Supply
+* strength=2
 ##### Priest
- cost=4 Supply, strength=3
+* cost=4 Supply
+* strength=3
 ##### Lord
- cost=5 Supply, strength=4
+* cost=5 Supply
+* strength=4
 
 ##### Artefact - a subclass of Unit
 Properties:
 isDouble boolean
 ##### Special subclasses of Artefact
 ###### Tool 
-cost=3 Frimen, strength=0, Worth 2 Frimen
+* cost=3 Frimen
+* strength=0
+* Worth 2 Frimen
 ###### Weapon 
-cost=2 Frimen & 1 Chief, strength=1, Starts Battles
+* cost=2 Frimen & 1 Chief
+* strength=1
+* Starts Battles
 ###### Amulet 
-cost=2 Frimen & 1 Priest, strength=0, Modifies other cards randomly
+* cost=2 Frimen & 1 Priest
+* strength=0
+* Modifies other cards randomly
 ###### Title 
-cost=2 Frimen & 1 Lord, strength=0, Upgrades rank of card
+* cost=2 Frimen & 1 Lord
+* strength=0
+* Upgrades rank of card
 ###### Scroll 
-cost=1 Frimen & 1 Chief & 1 Priest, strength=0, Changes Color
+* cost=1 Frimen & 1 Chief & 1 Priest
+* strength=0
+* Changes Color
 ###### Tent 
-cost=1 Supply & 1 Frimen & 1Chief, strength=0, Can hold other units for future turns
+* cost=1 Supply & 1 Frimen & 1Chief
+* strength=0
+* Can hold other units for future turns
 ###### Horse 
-cost=2 Supply & 1 Chief, Can move heroes up to 3, used to retreat
+* cost=2 Supply & 1 Chief
+* strength = 1
+* Can move heroes up to 3
+* Used to retreat
 
 ##### Great Artefacts - subclass of Unit
 TBD
