@@ -81,15 +81,35 @@ Properties:
 strength int
 
 #### Special subclasses of Unit
-##### Supply 
- cost=NaN strength=0
+##### Supply
+ cost=NaN (comes with Frimen, Chief, Priest, or Lord), strength=0
 ##### Frimen 
- cost=2 Supply strength=1
+ cost=2 Supply, strength=1
 ##### Chief 
- cost=3 Supply strength=2
+ cost=3 Supply, strength=2
 ##### Priest
- cost=4 Supply strength=3
+ cost=4 Supply, strength=3
 ##### Lord
- cost=5 Supply strength=4
+ cost=5 Supply, strength=4
 
+##### Artefact - a subclass of Unit
+Properties:
+isDouble boolean
+##### Special subclasses of Artefact
+###### Tool 
+cost=3 Frimen, strength=0, Worth 2 Frimen
+###### Weapon 
+cost=2 Frimen & 1 Chief, strength=1, Starts Battles
+###### Amulet 
+cost=2 Frimen & 1 Priest, strength=0, Modifies other cards randomly
+###### Title 
+cost=2 Frimen & 1 Lord, strength=0, Upgrades rank of card
+###### Scroll 
+cost=1 Frimen & 1 Chief & 1 Priest, strength=0, Changes Color
+###### Tent 
+cost=1 Supply & 1 Frimen & 1Chief, strength=0, Can hold other units for future turns
+###### Horse 
+cost=2 Supply & 1 Chief, Can move heroes up to 3, used to retreat
 
+##### Great Artefacts - subclass of Unit
+TBD
