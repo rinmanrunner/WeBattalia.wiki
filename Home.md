@@ -172,15 +172,34 @@ Heroes are summoned with a weapon and two supply. They roam the board and allow 
 
 ## Deck
 A deck contains 1 or more cards. It can be shuffled, deal its top X cards, find a card by color, or add a card(s). It also has a property to be faceup. Most decks in this game with be faceup, the exception being the Nation deck for each player
-### Properties
+###### Properties
 * cards - nx1 array of Card
 * faceUp - bool to indicate whether deck is faceup (true) or facedown
 
-### Methods
+###### Methods
 * shuffle() - randomly sort the deck
 * nx1 Card = deal(int n) - returns the top n cards of the top as an array of Card. Removes these Cards from the array of cards held by the Deck
 * Card card = dealCardByColor(string color) - search the deck for the card of the specified color and remove it. This is used when a player gets to specify a card of a certain color for an artefact, uses a scroll, or uses a title. The deck is automatically shuffled after the card is removed. 
 * addCard(nx1 Card card, string action) - add a card to the Deck. Use string "action" to specify 'top','bottom', or 'shuffle' to add cards to the top of the deck (as you would a shelter), bottom (when you upgrade with title), or shuffle the cards after adding (as with a scroll)
 
 ## Hand
-Your hand contains multiple Card objects, usually 6. The Hand object determines whether you have a cohort (3 or more cards of the same color). It also has methods to play cards into an ActionLine object, Mulligan (discard your hand of six and draw 5), and takes care of drawing your hand from your Nation Deck,  discarding to your shelter, and reshuffling your shelter into your Nation deck when necessary.
+Your hand contains multiple Card objects, usually 6. The Hand object determines whether you have a cohort (3 or more cards of the same color). It also has methods to play cards into an ActionLine object, play cards into Ambush, Mulligan (discard your hand of six and draw 5), and takes care of drawing your hand from your Nation Deck, discarding to your shelter, and reshuffling your shelter into your Nation deck when necessary.
+###### Properties
+* cardsInHand - nx1 array of Card
+* cohortBonus - int 
+* canMulligan - boolean (indicates whether player can mulligan)
+* nation - Deck with cards from which to draw
+* shelter - Deck with cards that have been discarded
+* ambush - 3x1 array of Card
+* actionLine - ActionLine for the hand 
+###### Methods
+* findCohortBonus() - Determines cohort bonus from color of cards 
+* recallFromAmbush(nx1 Ambush) - recall cards from the players Ambush
+* ambush(int intoAmbush, int intoLimbo) - remove card o.cardsInHand(intoLimbo) from the game to put card o.cardsInHand(intoAmbush) into o.ambush(
+* play(nx1 int num) - put o.cards(num) into your o.actionLine end remove them from your cardsInHand 
+* mulligan(Deck nation) - discard hand of 6 cards and replace with top 5 cards from Nation deck. Can only be called if canMulligan is true.
+* draw(Deck nation, int num) - Draw "num" cards from the top of your Nation deck. If Nation deck is depleted, this method will automatically reshuffle the players shelter
+* discard(Deck shelter) - discard all remaining cards to the shelter
+
+## ActionLine
+The action line object contains one or more cards. Its responsibility is to determine what cards can be purchased or what actions can be performed based on its contents. It interacts with the Hand object and can accept cards from a Hand or return cards to a Hand. It also accepts cards from other decks when purchasing, for example, a unit to finish out the ActionLine. The ActionLine sends its cards to Hand.shelter when it is done. 
