@@ -14,8 +14,8 @@ Board - This represents the playing board. It contains Spaces, and keeps track o
 * emptySpace (nxm bool array)
 * cityOwner (nxm bool array)
 * cityLevel (nxm bool array)
-* upDownConnection ((n+1)xm array)
-* leftRightConnection (nx(m+1) array)
+* upDownConnection ((n+1)xmx2 array)
+* leftRightConnection (nx(m+1)x2 array)
 * playerInfluence(nxmxp array)
 
 ###### Methods:
@@ -24,6 +24,8 @@ Board - This represents the playing board. It contains Spaces, and keeps track o
 * updatePlayerInfluence(Player)
 * misc setters and getters
 
+####### Notes
+The connection matrices have two layers. The first layer is true if a road connection exists or is allowed along a particular connection. The second layer is true if a connection is blocked or is allowed to be blocked. So, it is possible for both arrays to be true if both spaces adjacent to that space are empty. 
 ## Space 
 Space - Each space on the board is represented by an object. Spaces can contain a Card (specifically Road or City) and Heroes. The property isImpassable is true when a space is unable to be built in because it has no connections. 
 
