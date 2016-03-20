@@ -17,6 +17,7 @@ Board - This represents the playing board. It contains Spaces, and keeps track o
 * upDownConnection ((n+1)xm array)
 * leftRightConnection (nx(m+1) array)
 * playerInfluence(nxmxp array)
+
 ###### Methods:
 * highlightSpace(n,m)
 * showLegalBuildSpace(Player, Road)
