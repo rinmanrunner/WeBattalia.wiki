@@ -4,7 +4,7 @@ Welcome to the WeBattalia wiki!
 Design a web version of the board game Battalia in Java.
 Needs to support multiplayer and multiple games at once 
 Possible AI in the future. 
-
+---
 ## Board
 Board - This represents the playing board. It contains Spaces, and keeps track of connections between those spaces created by roads. It also tracks cities and a player’s influence area, which is the entire area that connects to their cities. In Battalia, the Board is 7x7 for a 3 or four player game (with some spaces being impassable in 3 player), and 5x5 for a two player game.
 
@@ -23,11 +23,11 @@ Board - This represents the playing board. It contains Spaces, and keeps track o
 * showLegalBuildSpace(Player, Road)
 * updatePlayerInfluence(Player)
 * misc setters and getters
-
-## Space Object Description
+---
+## Space 
 Space - Each space on the board is represented by an object. Spaces can contain a Card (specifically Road or City) and Heroes. The property isImpassable is true when a space is unable to be built in because it has no connections. 
 
-### Space
+### Space Object Description
 ###### Properties:
 * card Road (City is a type of Road)
 * heroes (1xn Hero)
@@ -35,7 +35,7 @@ Space - Each space on the board is represented by an object. Spaces can contain 
 
 ###### Methods:
 * Setters and getters for card, heroes, and isImpassable
-
+---
 ## Card
 Card is an abstract class containing color, cost, and type. It is the superclass for Road and Unit 
 ### Card Object Description
@@ -159,3 +159,13 @@ isDouble boolean
 
 ##### Great Artefacts - subclass of Unit
 TBD
+---
+## Hero
+Heroes are summoned with a weapon and two supply. They roam the board and allow players to attack cities. They can also attack other heroes. 
+
+### Hero Object Description
+###### Properties:
+* color enum
+* gender string
+* cost = 2 Supply and 1 Weapon
+* location (nx2 int)
