@@ -192,6 +192,7 @@ The assets object handles the interaction between the object that a player owns.
 * shelter - Deck with cards that have been discarded
 * ambush - 3x1 array of Card
 * actionLine - ActionLine for the hand 
+
 ###### Methods
 * findCohortBonus() - Determines cohort bonus from color of cards 
 * recallFromAmbush(nx1 Ambush) - recall cards from the players Ambush
