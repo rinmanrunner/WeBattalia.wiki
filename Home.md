@@ -55,12 +55,15 @@ Card is an abstract class containing color, cost, and type. It is the superclass
 ##### StraightRoad 
 * cost=[1S,1F]
 * connections = [1 0 1 0]
+
 ##### CurveRoad 
 * cost=[1S,1F]
 * connections = [1 1 0 0]
+
 ##### ThreeRoad 
 * cost=[1S,2F]
 * connections = [1 1 1 0]
+
 ##### CrossRoad 
 * cost=[1S,2F]
 * connections = [1 1 1 1]
@@ -74,12 +77,16 @@ Card is an abstract class containing color, cost, and type. It is the superclass
 ##### Special subclasses of City
 ###### EndCity 
 * connections = [1 0 0 0]
+
 ###### StraightCity 
 * connections = [1 0 1 0]
+
 ###### CurveCity
 * connections = [1 1 0 0]
+
 ###### ThreeCity 
 * connections = [1 1 1 0]
+
 ###### CrossCity
 * connections = [1 1 1 1]
 
@@ -92,15 +99,19 @@ Card is an abstract class containing color, cost, and type. It is the superclass
 * cost=NaN (comes with Frimen, Chief, Priest, or Lord)
 * strength=0
 * Used to retreat
+
 ##### Frimen 
 * cost=2 Supply
 * strength=1
+
 ##### Chief 
 * cost=3 Supply
 * strength=2
+
 ##### Priest
 * cost=4 Supply
 * strength=3
+
 ##### Lord
 * cost=5 Supply
 * strength=4
@@ -113,26 +124,32 @@ isDouble boolean
 * cost=3 Frimen
 * strength=0
 * Worth 2 Frimen
+
 ###### Weapon 
 * cost=2 Frimen & 1 Chief
 * strength=1
 * Starts Battles
+
 ###### Amulet 
 * cost=2 Frimen & 1 Priest
 * strength=0
 * Modifies other cards randomly
+
 ###### Title 
 * cost=2 Frimen & 1 Lord
 * strength=0
 * Upgrades rank of card
+
 ###### Scroll 
 * cost=1 Frimen & 1 Chief & 1 Priest
 * strength=0
 * Changes Color
+
 ###### Tent 
 * cost=1 Supply & 1 Frimen & 1Chief
 * strength=0
 * Can hold other units for future turns
+
 ###### Horse 
 * cost=2 Supply & 1 Chief
 * strength = 1
