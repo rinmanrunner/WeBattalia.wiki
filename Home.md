@@ -182,10 +182,10 @@ A deck contains 1 or more cards. It can be shuffled, deal its top X cards, find 
 * Card card = dealCardByColor(string color) - search the deck for the card of the specified color and remove it. This is used when a player gets to specify a card of a certain color for an artefact, uses a scroll, or uses a title. The deck is automatically shuffled after the card is removed. 
 * addCard(nx1 Card card, string action) - add a card to the Deck. Use string "action" to specify 'top','bottom', or 'shuffle' to add cards to the top of the deck (as you would a shelter), bottom (when you upgrade with title), or shuffle the cards after adding (as with a scroll)
 
-## Hand
-Your hand contains multiple Card objects, usually 6. The Hand object determines whether you have a cohort (3 or more cards of the same color). It also has methods to play cards into an ActionLine object, play cards into Ambush, Mulligan (discard your hand of six and draw 5), and takes care of drawing your hand from your Nation Deck, discarding to your shelter, and reshuffling your shelter into your Nation deck when necessary.
+## Assets
+The assets object handles the interaction between the object that a player owns. A hand contains multiple Card objects, usually 6. The Assets object determines whether you have a cohort (3 or more cards of the same color). It also has methods to play cards into an ActionLine object, play cards into Ambush, Mulligan (discard your hand of six and draw 5), and takes care of drawing your hand from your Nation Deck, discarding to your shelter, and reshuffling your shelter into your Nation deck when necessary.
 ###### Properties
-* cardsInHand - nx1 array of Card
+* hand - nx1 array of Card
 * cohortBonus - int 
 * canMulligan - boolean (indicates whether player can mulligan)
 * nation - Deck with cards from which to draw
@@ -195,11 +195,12 @@ Your hand contains multiple Card objects, usually 6. The Hand object determines 
 ###### Methods
 * findCohortBonus() - Determines cohort bonus from color of cards 
 * recallFromAmbush(nx1 Ambush) - recall cards from the players Ambush
-* ambush(int intoAmbush, int intoLimbo) - remove card o.cardsInHand(intoLimbo) from the game to put card o.cardsInHand(intoAmbush) into o.ambush(
-* play(nx1 int num) - put o.cards(num) into your o.actionLine end remove them from your cardsInHand 
+* ambush(int intoAmbush, int intoLimbo) - remove card o.hand(intoLimbo) from the game to put card o.hand(intoAmbush) into o.ambush
+* play(nx1 int num) - put o.hand(num) into o.actionLine end remove them from hand
+* return() - return the last card from actionLine to your hand
 * mulligan(Deck nation) - discard hand of 6 cards and replace with top 5 cards from Nation deck. Can only be called if canMulligan is true.
 * draw(Deck nation, int num) - Draw "num" cards from the top of your Nation deck. If Nation deck is depleted, this method will automatically reshuffle the players shelter
 * discard(Deck shelter) - discard all remaining cards to the shelter
 
 ## ActionLine
-The action line object contains one or more cards. Its responsibility is to determine what cards can be purchased or what actions can be performed based on its contents. It interacts with the Hand object and can accept cards from a Hand or return cards to a Hand. It also accepts cards from other decks when purchasing, for example, a unit to finish out the ActionLine. The ActionLine sends its cards to Hand.shelter when it is done. 
+The action line object contains one or more cards. Its responsibility is to determine what cards can be purchased or what actions can be performed based on its contents. It is a child of the Assets object and can accept cards from Assets.hand. It also accepts cards from other decks when purchasing, for example, a unit to finish out the ActionLine. The ActionLine sends its cards to Assets.shelter when it is done. 
